@@ -1,4 +1,4 @@
-Writer Classic é um editor de texto com uma interface gráfica criado em Python e que permite ver e editar ficheiros de [vários tipos](https://github.com/MegaInformatica2022/WriterClassic#open-open_file_folder).
+Writer Classic is a text editor with a graphical user interface that was created in Python and allows you to view and edit files of [various types](https://github.com/MegaInformatica2022/WriterClassic#open-open_file_folder).
 
 You can write notes, long texts, configuration files (*__note__: you should always be careful and avoid changing configuration files if you are not sure how to do it!*), etc.
 
