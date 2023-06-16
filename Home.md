@@ -1,10 +1,8 @@
-Welcome to the Writer Classic wiki!
+Welcome to the WriterClassic wiki!
 
-[Mega Informática](https://sites.google.com/view/megati) is the entity behind the creation of the Writer Classic project.
+[MF366](https://github.com/MF366-Coding) (that'd be me) is the person behind the creation of this project.
 
-With this project we try to create a text editor, all based in [Python](https://www.python.org), which besides being simple and attractive :sparkles:, can prove to be extremely useful for its users.
+With this project I tried to create a text editor, entirely based on [Python](https://www.python.org) (an high-level programming language), which besides being simple and attractive :sparkles:, can prove to be extremely useful for its users.
 
-It all started in late 2021 but only in July 2022 was the source code placed on the GitHub repositories.
-
-Since this is a garage project and the programs and languages used in its creation are [opensource](https://opensource.com/resources/what-open-source), we thought it would be good to continue with this logic and make everything available to anyone interested in checking it out.
+It all started in late 2021 but only in July 2022 was the source code placed on the GitHub repositories. And that's why the Releases didn't start at v1.0.0 here, on GitHub.
 
