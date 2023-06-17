@@ -29,21 +29,29 @@ The theme is a *.json file and it requires more attention.
 
 The file is the following:
 ```
-theme.json
+config/theme.json
 ```
 
-The structure must be the following:
+The structure must be the following...
 ```
-{"color": "1",
-"ct": "2",
-"fg": "3",
-"mfg": "4",
-"menu": "5"}
+{
+    "color": "1",
+    "ct": "2",
+    "fg": "3",
+    "mfg": "4",
+    "menu": "5"
+}
 ```
 
-Don't forget the indentations! Or you can just do it in only one line.
+...or...
 
-Don't forget to replace each number from 1 to 5 with the HEX code (highly recommended) for your color or the default tkinter color name (not recommended).
+```
+{"color": "1", "ct": "2", "fg": "3", "mfg": "4", "menu": "5"}
+```
+
+Don't forget the indentations for the first structure! Or you can use the other one...
+
+Don't forget to replace each number from 1 to 5 with the HEX code for your color.
 
 Below is a list showing that the numbers on the left must be replaced with the wanted color for every situation on the right.
 * 1 -> Background color for WriterClassic
@@ -52,8 +60,56 @@ Below is a list showing that the numbers on the left must be replaced with the w
 * 4 -> [LINUX ONLY] Menu foreground color (the color of text in the menus)
 * 5 -> [LINUX ONLY] Menu background color (the color of the menu's background)
 
-For the [LINUX ONLY] ones, if you're using Windows or MacOS, just put in a random color or just type "white" or "black" - DO NOT KEEP IT BLANK!
+For the [LINUX ONLY] ones, if you're using Windows or MacOS, any color will do - BUT DO NOT KEEP IT BLANK!
 
 # Font
-more coming tomorrow :heart:
+The fonts are stored in this file:
+```
+config/font.json
+```
 
+The structure must be the following, since we're dealing with a JSON file:
+```
+{
+    "font-type": "1",
+    "font-size": 2
+}
+```
+
+Or instead do:
+```
+{"font-type": "1", "font-size": 2}
+```
+
+Don't forget to replace the numbers with their meaning:
+* 1 -> The name of a font family you have installed.
+* 2 -> The size of that same font when displaying it.
+
+
+# Window size
+The size of the window when it opens is a string set on the following file:
+```
+config/geom.txt
+```
+
+The value must be like the following:
+```
+1x2
+```
+
+Don't forget to replace:
+* the 1 with the width value
+* the 2 with the height value
+
+# Check for Updates on Startup
+The most simple is the following config file:
+```
+config/startup.txt
+```
+
+The value inside must be either: `1` or `0`, where:
+* 1 is True: check for updates on startup
+* 0 is False: don't check for updates on startup
+
+
+> ## Thanks for downloading WriterClassic! :heart:
