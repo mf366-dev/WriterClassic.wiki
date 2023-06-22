@@ -1,4 +1,4 @@
-Step-by-step guide on how to do a manual configuration of WriterClassic (v7.0.1+).
+Step-by-step guide on how to do a manual configuration of WriterClassic (v7.0.4+).
 
 Are you Portuguese? See the Portuguese version of this page [here](https://github.com/MF366-Coding/WriterClassic/wiki/Manual-de-Configura%C3%A7%C3%A3o-do-WriterClassic-(Vers%C3%A3o-Portuguesa---Portugal))!
 
@@ -27,7 +27,7 @@ The possible languages are:
 * sv (Swedish)
 * uk (Ukranian)
 
-That's all the possibilities for v7.0.0+.
+That's all the possibilities for v7.0.4+.
 
 # Theme
 The theme is a *.json file and it requires more attention.
