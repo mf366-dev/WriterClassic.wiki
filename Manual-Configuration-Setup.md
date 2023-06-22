@@ -1,5 +1,7 @@
 Step-by-step guide on how to do a manual configuration of WriterClassic (v7.0.1+).
 
+Are you Portuguese? See the Portuguese version of this page here!
+
 # WARNING!
 **CHANGING ANY OF THESE SETTINGS IN A WRONG WAY WILL RESULT INTO WRITERCLASSIC NOT RUNNING! IF YOU DON'T KNOW AHT YOU'RE DOING, DON'T CHANGE ANYTHING!!**
 
@@ -11,16 +13,19 @@ config/lang.txt
 The content of this file must two-letter only.
 
 The possible languages are:
-* pt (Portuguese)
-* br (Brazilian)
-* en (English)
-* uk (Ukranian)
-* sk (Slovakian)
-* es (Spanish)
-* sv (Swedish)
-* fr (French)
-* it (Italian)
+* br (Portuguese - Brazil)
+* cs (Czech)
+* de (German)
 * el (Greek)
+* en (English - USA)
+* es (Spanish - Spain)
+* fr (French - France)
+* it (Italian)
+* nb (Norwegian)
+* pt (Portuguese - Portugal)
+* sk (Slovak/Slovakian)
+* sv (Swedish)
+* uk (Ukranian)
 
 That's all the possibilities for v7.0.0+.
 
@@ -61,6 +66,8 @@ Below is a list showing that the numbers on the left must be replaced with the w
 * 5 -> [LINUX ONLY] Menu background color (the color of the menu's background)
 
 For the [LINUX ONLY] ones, if you're using Windows or MacOS, any color will do - BUT DO NOT KEEP IT BLANK!
+
+If you're making a theme you will distribute and you're a Windows/MacOS, it's highly recommended to also theme the menu, even thought its colors are only visible on Linux.
 
 # Font
 The fonts are stored in this file:
@@ -112,4 +119,4 @@ The value inside must be either: `1` or `0`, where:
 * 0 is False: don't check for updates on startup
 
 
-> ## Thanks for downloading WriterClassic! :heart:
+> # Thanks for downloading WriterClassic! :heart:
