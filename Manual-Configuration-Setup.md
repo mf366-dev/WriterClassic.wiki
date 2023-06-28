@@ -15,6 +15,7 @@ The content of this file must two-letter only.
 The possible languages are:
 * br (Portuguese - Brazil)
 * cs (Czech)
+* da (Danish)
 * de (German)
 * el (Greek)
 * en (English - USA)
@@ -118,5 +119,7 @@ The value inside must be either: `1` or `0`, where:
 * 1 is True: check for updates on startup
 * 0 is False: don't check for updates on startup
 
+# Plugins
+For Plugins Info, check https://github.com/MF366-Coding/WriterClassic/wiki/Plugin-Setup.
 
 > # Thanks for downloading WriterClassic! :heart:
