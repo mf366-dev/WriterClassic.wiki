@@ -1,7 +1,5 @@
 Step-by-step guide on how to do a manual configuration of WriterClassic (v7.0.4+).
 
-Are you Portuguese? See the Portuguese version of this page [here](https://github.com/MF366-Coding/WriterClassic/wiki/Manual-de-Configura%C3%A7%C3%A3o-do-WriterClassic-(Vers%C3%A3o-Portuguesa---Portugal))!
-
 # WARNING!
 **CHANGING ANY OF THESE SETTINGS IN A WRONG WAY WILL RESULT INTO WRITERCLASSIC NOT RUNNING! IF YOU DON'T KNOW WHAT YOU'RE DOING, DON'T CHANGE ANYTHING!!**
 
