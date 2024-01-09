@@ -15,7 +15,7 @@ Your plugin must start in an organized folder with the following files:
 
 ### 2. Setting up 'Details' and 'WriterPlugin'
 The details file must have 3 lines:
-- title (name of the plugin, which for this guide will be called "Guide")
+- title (name of the plugin, which for this guide will be called "Guide"; **it must match the stem name of the Python file**, so we are gonna rename our Python file to `Guide.py`)
 - author (name of the person who made this plugin)
 - description (short description without line breaks)
 
