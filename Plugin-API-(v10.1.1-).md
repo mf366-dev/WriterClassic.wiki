@@ -3,6 +3,11 @@ Making plugins isn't that hard, actually...
 
 Here is a step-by-step guide, ready to clear any doubts you might have. And if you still have them, join the Discord server.
 
+## WPlugZ
+WPlugZ is a powerful CLI that makes creating, upgrading and testing your plugins easier. Plugins for WriterClassic aren't hard, not with WPlugZ. Click on the image to check it out.
+
+[![WPlugZ CLI](https://mf366-coding.github.io/assets/img/wplugz.png)](https://github.com/MF366-Coding/WPlugZ-CLI)
+
 ## Guide
 ### 1. Placing everything in the correct place
 Your plugin must start in an organized folder with the following files:
