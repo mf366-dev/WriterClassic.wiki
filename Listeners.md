@@ -11,7 +11,7 @@ my_listener = Listener(bytes("my_very_own_plugin", "utf-8"), save_as_file, my_al
 ```
 
 # Going Over the Arguments
-- **id:** a unique ID for your listener. It should contain the name of your plugin and the version of it in order not to immitate and existing ID. This ID is compressed and then base64 encoded.
+- **id:** a unique ID for your listener. It should contain the name of your plugin and the version of it in order not to immitate an existing ID. This ID is compressed and then base64 encoded.
 - **target:** this is the function you want to listen. This should be a WriterClassic function but in theory, you can use a function made by your plugin. It is out of this page's scope to explain how to do so.
 - **output:** this is the function that runs when the target is detected. It can be a lambda.
 
