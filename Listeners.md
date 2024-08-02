@@ -111,7 +111,8 @@ We are gonna take a look at 2 things:
 
 |Return Value|Meaning|Which operations might return it?|
 |---|---|---|
-|0|Sucess!|1, 2 and 3|
+|An instance of `Listener()`|Operation 3 was sucessful!|3|
+|0|Sucess!|1 and 2|
 |2|The ID could not be found.|Any|
 |3|The Listener was already enabled.|2|
 |4|The Listener was already disabled.|1|
