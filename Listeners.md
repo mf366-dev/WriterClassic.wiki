@@ -37,4 +37,127 @@ Creating a Listener does not activate it... yet.
 
 Here's how to do it:
 
-TO BE ADDED
+```py
+listeners.add_listeners({my_listener})
+```
+
+|Return Value|Meaning|Possible?|
+|---|---|---|
+|0|Sucess!|Yes|
+|9|Listener Subgroup Already Exists|No, as `add_listeners` checks for this condition|
+|10|There's another Listener with the same ID|Yes|
+
+# Verifying the existence of a Listener
+Let's say you want to avoid the error code 10 from the previous code. One thing you can do is check if the ID is already taken.
+
+Since there is no function for doing this operation, you can do the following workaround (which is what WriterClassic does internally):
+```py
+if listeners.edit_listener(my_listener.listener_id, 4) == 2:
+    listeners.add_listeners({my_listener}) # yay, we can use this ID
+
+else:
+    print('ID is taken.')
+```
+
+Why does this code work? Check the next heading so you understand.
+
+# Using the `edit_listener()` function
+This function is very powerful.
+
+It can be used for thse main things:
+- Verifying if an ID is taken
+- Disabling a Listener
+- Re-enabling a Listener
+- Deleting a Listener for good
+
+Here's an example that shows off all these features:
+```py
+if listeners.edit_listener(my_listener.listener_id, 4) == 2:
+    listeners.add_listeners({my_listener}) # yay, we can use this ID
+
+else:
+    print('ID is taken.')
+    quit()
+
+input() # confirm before continuing
+listeners.edit_listener(my_listener.listener_id, 1) # Out: 0
+
+input() # confirm before re-enabling
+listeners.edit_listener(my_listener.listener_id, 2) # Out: 0
+
+input() # confirm before continuing
+listeners.edit_listener(my_listener.listener_id, 7) # Out: 5
+
+input() # 
+listeners.edit_listener(my_listener.listener_id, 3) # Out: the listener
+
+print('Done!')
+```
+
+Long code, right?
+
+We are gonna take a look at 2 things:
+- Operation Types (the second argument of edit)
+- Return Values
+
+|Operation Type|What does it do?|
+|---|---|
+|<1|Verify ID and do nothing|
+|1|Stop/disable Listener|
+|2|Re-enable Listener|
+|3|Delete Listener|
+|>3|Verify ID and do nothing|
+|Anything other than an integer|Verify ID and do nothing|
+
+|Return Value|Meaning|Which operations might return it?|
+|---|---|---|
+|0|Sucess!|1, 2 and 3|
+|2|The ID could not be found.|Any|
+|3|The Listener was already enabled.|2|
+|4|The Listener was already disabled.|1|
+|5|Invalid Operation Type*|Anything other than 1, 2 or 3|
+
+\* **NOTE:** 5 only gets returned if the operation is invalid **AND** 2 wasn't returned before. This is the reason why you can use this function to verify if an ID exists.
+
+# Running a Listening Group
+> Most times you don't want to do this as Listening Groups are ran automatically when the target is ran.
+
+Let's say you want to run a Listening Group manually. For this exmaple, let's go back to our simple code.
+
+```py
+my_listener = Listener(bytes("my_very_own_plugin", "utf-8"), save_as_file, my_already_defined_func)
+
+if listeners.edit_listener(my_listener.listener_id, 4) == 2:
+    listeners.add_listeners({my_listener}) # yay, we can use this ID
+
+else:
+    quit()
+
+listeners.run_group(save_as_file)
+```
+
+And... BOOM! Our listener shall run.
+
+# Introducing AutoPurge
+This run function also has an optional argument: `autopurge`. By default, it is True. Unless you have a real good reason, you want to keep this as True.
+
+```py
+listeners.run_group(save_as_file, True) # keeping this as True
+```
+
+When AutoPurge is enabled, it gets rid of all the Listeners that are mal-functioning.
+
+# Possible Outputs of `run_group()`
+|Return Value|Meaning|AutoPurge might be...|
+|---|---|---|
+|0|Sucess! (No errors or purges)|True or False|
+|1|Sucess! (Errors but no purges)|False|
+|6|Tried to run the disabled group; not allowed.|True or False|
+|7|The group does not exist.|True or False|
+|8|Sucess! (Errors and purges)|True|
+
+# Other Aspects
+- `listeners` is a global WriterClassic variable; an instance of `FunctionListeners()`
+- Even if the user quits your plugin, the function might still be cached. This is not very reliable, however. You should, instead, keep the plugin running. The way you do so is up to you.
+- Pay attention that not all functions can be auto listenned to.
+- It's, in theory, possible to do a workaround and get a circular listenning to work. However still will get the app into an infinite loop. Please don't do so.
