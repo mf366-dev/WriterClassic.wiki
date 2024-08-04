@@ -35,11 +35,23 @@ Basically, we set so this listener only runs 50% of the times `save_as_file` get
 # Activating the Listener
 Creating a Listener does not activate it... yet.
 
+First, you must choose whether you want a **BEFORE** or **AFTER** Listener.
+
+**Before Listeners are run as soon as target runs.**
+
+**After Listeners are run before the funtion ends.***
+
+\* **IMPORTANT NOTE:** sometimes, After Listeners are run much before the function ends. Unlike Before Listeners, After Listeners are more complex. Each function has its own approach when it comes to After Listeners. Certain functions support Before Listeners but not After Listeners.
+
+In this case, let's use an After Listener.
+
 Here's how to do it:
 
 ```py
-listeners.add_listeners({my_listener})
+after_listeners.add_listeners({my_listener})
 ```
+
+If you wanted to use a Before Listener, the variable would be `before_listeners` and not `after_listeners`.
 
 |Return Value|Meaning|Possible?|
 |---|---|---|
@@ -52,8 +64,8 @@ Let's say you want to avoid the error code 10 from the previous code. One thing 
 
 Since there is no function for doing this operation, you can do the following workaround (which is what WriterClassic does internally):
 ```py
-if listeners.edit_listener(my_listener.listener_id, 4) == 2:
-    listeners.add_listeners({my_listener}) # yay, we can use this ID
+if after_listeners.edit_listener(my_listener.listener_id, 4) == 2:
+    after_listeners.add_listeners({my_listener}) # yay, we can use this ID
 
 else:
     print('ID is taken.')
@@ -72,24 +84,24 @@ It can be used for thse main things:
 
 Here's an example that shows off all these features:
 ```py
-if listeners.edit_listener(my_listener.listener_id, 4) == 2:
-    listeners.add_listeners({my_listener}) # yay, we can use this ID
+if after_listeners.edit_listener(my_listener.listener_id, 4) == 2:
+    after_listeners.add_listeners({my_listener}) # yay, we can use this ID
 
 else:
     print('ID is taken.')
     quit()
 
 input() # confirm before continuing
-listeners.edit_listener(my_listener.listener_id, 1) # Out: 0
+after_listeners.edit_listener(my_listener.listener_id, 1) # Out: 0
 
 input() # confirm before re-enabling
-listeners.edit_listener(my_listener.listener_id, 2) # Out: 0
+after_listeners.edit_listener(my_listener.listener_id, 2) # Out: 0
 
 input() # confirm before continuing
-listeners.edit_listener(my_listener.listener_id, 7) # Out: 5
+after_listeners.edit_listener(my_listener.listener_id, 7) # Out: 5
 
 input() # 
-listeners.edit_listener(my_listener.listener_id, 3) # Out: the listener
+after_listeners.edit_listener(my_listener.listener_id, 3) # Out: the listener
 
 print('Done!')
 ```
@@ -128,13 +140,13 @@ Let's say you want to run a Listening Group manually. For this exmaple, let's go
 ```py
 my_listener = Listener(bytes("my_very_own_plugin", "utf-8"), save_as_file, my_already_defined_func)
 
-if listeners.edit_listener(my_listener.listener_id, 4) == 2:
-    listeners.add_listeners({my_listener}) # yay, we can use this ID
+if after_listeners.edit_listener(my_listener.listener_id, 4) == 2:
+    after_listeners.add_listeners({my_listener}) # yay, we can use this ID
 
 else:
     quit()
 
-listeners.run_group(save_as_file)
+after_listeners.run_group(save_as_file)
 ```
 
 And... BOOM! Our listener shall run.
@@ -143,7 +155,7 @@ And... BOOM! Our listener shall run.
 This run function also has an optional argument: `autopurge`. By default, it is True. Unless you have a real good reason, you want to keep this as True.
 
 ```py
-listeners.run_group(save_as_file, True) # keeping this as True
+after_listeners.run_group(save_as_file, True) # keeping this as True
 ```
 
 When AutoPurge is enabled, it gets rid of all the Listeners that are mal-functioning.
@@ -158,7 +170,7 @@ When AutoPurge is enabled, it gets rid of all the Listeners that are mal-functio
 |8|Sucess! (Errors and purges)|True|
 
 # Other Aspects
-- `listeners` is a global WriterClassic variable; an instance of `FunctionListeners()`
+- `after_listeners` and `before_listeners` are global WriterClassic variables; both are instances of `FunctionListeners()`
 - Even if the user quits your plugin, the function might still be cached. This is not very reliable, however. You should, instead, keep the plugin running. The way you do so is up to you.
 - Pay attention that not all functions can be auto listenned to.
-- It's, in theory, possible to do a workaround and get a circular listenning to work. However still will get the app into an infinite loop. Please don't do so.
+- It's, in theory, possible to do a workaround and get a circular listenning to work. However it will get the app into an infinite loop. Please don't do so.
