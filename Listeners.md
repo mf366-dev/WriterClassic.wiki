@@ -20,7 +20,7 @@ There's another argument (`condition`) which is optional and, by default, is set
 
 When the target is run, the output runs. However, if the condition is evaluated as False, it does not run.
 
-The condition can access the WriterClassic globals as readonly.
+The condition can access the WriterClassic globals as readonly and is re-evaluated each time the listener runs. This means you can work with variables that update in the condition argument.
 
 With out new knowledge, let's add a condition.
 
@@ -168,6 +168,36 @@ When AutoPurge is enabled, it gets rid of all the Listeners that are mal-functio
 |6|Tried to run the disabled group; not allowed.|True or False|
 |7|The group does not exist.|True or False|
 |8|Sucess! (Errors and purges)|True|
+
+# Removing a Group
+Let's say you want to remove a function from being listened (it can still be listened to later; this just gets rid of all listeners listening to it).
+
+We can do it this way:
+
+```py
+after_listeners.remove_group(save_as_file)
+```
+
+Done!
+
+|Return Value|Meaning|
+|---|---|
+|A set (type `set`) containing several instances of `Listener`|Sucess!|
+|11|The group does not exist.|
+|12|Cannot remove the inactive group. (Only happens if you set `group` to the inactive group)|
+
+# Remove all groups
+If removing a single group isn't enough, you can remove **ALL**.*
+
+\* **NOTE:** all except the Inactive group.
+
+The syntax is even simpler:
+
+```py
+after_listeners.remove_all_groups() # no arguments needed
+```
+
+This will always return **0**, meaning **Sucess**!
 
 # Other Aspects
 - `after_listeners` and `before_listeners` are global WriterClassic variables; both are instances of `FunctionListeners()`
